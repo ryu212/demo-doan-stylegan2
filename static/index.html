@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StyleGAN2-ADA CPU Demo</title>
+</head>
+<body>
+    <h1>Generate Image</h1>
+    <input type="number" id="seed" value="42">
+    <button onclick="generate()">Generate</button>
+    <br><br>
+    <img id="result" width="256">
+    <script>
+        async function generate() {
+            const seed = document.getElementById("seed").value;
+            const resp = await fetch("/generate", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({seed: parseInt(seed)})
+            });
+            const data = await resp.json();
+            if (data.image_base64) {
+                document.getElementById("result").src = "data:image/png;base64," + data.image_base64;
+            } else {
+                alert(data.error);
+            }
+        }
+    </script>
+</body>
+</html>

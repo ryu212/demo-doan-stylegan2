@@ -1,0 +1,17 @@
+# Bỏ qua file model và dữ liệu nặng
+*.pkl
+*.pt
+*.ckpt
+*.zip
+*.tar
+*.png
+*.jpg
+*.jpeg
+*.mp4
+
+# Bỏ qua thư mục model / dataset
+model/
+models/
+weights/
+data/
+datasets/
